@@ -1,0 +1,384 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Happy 1st monthsary, Ivan</title>
+<meta name="claude:search" content="A romantic surprise web page for a first monthsary. The viewer breaks a wax seal on an envelope, reads a love letter, watches a live counter of time together, taps cards of reasons, and answers a final playful question. Deep wine red with blush and gold, floating hearts, handwritten lettering. Like a digital love letter or anniversary card.">
+<link rel="artifact-thumbnail" href="photos/thumb.jpg">
+<meta property="og:title" content="Happy 1st monthsary, Ivan">
+<meta property="og:description" content="A little something for you. Tap the seal to open.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://ella-eiram.github.io/monthsary/">
+<meta property="og:image" content="https://ella-eiram.github.io/monthsary/photos/thumb.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Young+Serif&family=Caveat:wght@500;700&family=Nunito:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE: tender, intimate, a little playful — written from her to him.
+   IDEA: a sealed love letter you open, then a keepsake card that unfolds.
+   PICTURE: a big envelope with a wax heart seal, floating hearts drifting up.
+   COLOUR and TYPE: wine #5b0f27 ground, blush #ffd6de, gold #f2c46d; Young Serif titles, Caveat handwriting, Nunito body.
+   LAYOUT: one centred column of sections, each a full-width band, envelope first. */
+:root{color-scheme:dark;--bg:#5b0f27;--bg2:#430a1c;--blush:#ffd6de;--rose:#ff7a98;--gold:#f2c46d;--ink:#fff3f5;--muted:#f4bfcb;--paper:#fff7f2;--pink:#3b0a18}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:radial-gradient(1200px 700px at 50% -10%,#8a1c3d 0,var(--bg) 55%,var(--bg2) 100%) fixed;color:var(--ink);font:17px/1.6 Nunito,system-ui,sans-serif;overflow-x:clip}
+h1,h2{font-family:"Young Serif",Georgia,serif;font-weight:400;line-height:1.08;text-wrap:balance;margin:0}
+h2{font-size:clamp(30px,5vw,44px);text-align:center}
+.band{padding:clamp(40px,7vw,90px) max(5vw,16px);max-width:1000px;margin:0 auto}
+.hand{font-family:Caveat,cursive}
+button{font:inherit;cursor:pointer;min-height:44px;border-radius:999px;border:0}
+button:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+.hide{display:none!important}
+.sub{text-align:center;color:var(--muted);margin:10px auto 34px;max-width:52ch}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<!-- floating hearts layer -->
+<style>
+#sky{position:fixed;inset:0;pointer-events:none;z-index:0;overflow:hidden}
+.fh{position:absolute;bottom:-40px;color:var(--rose);opacity:.55;animation:rise linear forwards}
+@keyframes rise{to{transform:translateY(-115vh) rotate(25deg);opacity:0}}
+main{position:relative;z-index:1}
+</style>
+<div id="sky" aria-hidden="true"></div>
+
+<main>
+<!-- ENVELOPE -->
+<style>
+#intro{min-height:100svh;display:grid;place-items:center;text-align:center;gap:8px;padding:24px 16px}
+#intro .to{font-size:clamp(34px,6vw,52px);color:var(--blush)}
+.env{position:relative;width:min(440px,86vw);aspect-ratio:1.55;margin:26px auto 10px;cursor:pointer;filter:drop-shadow(0 24px 40px rgba(0,0,0,.45));transition:transform .3s}
+.env:hover{transform:translateY(-4px) rotate(-1deg)}
+.env svg{width:100%;height:100%;display:block}
+.flap{transform-origin:50% 0;transition:transform .7s cubic-bezier(.6,0,.3,1)}
+.open .flap{transform:scaleY(-1)}
+.seal{transition:opacity .3s,transform .4s}
+.open .seal{opacity:0;transform:scale(1.6)}
+.tap{color:var(--muted);font-size:15px;animation:pulse 1.8s ease-in-out infinite}
+@keyframes pulse{50%{opacity:.4}}
+.ivan{font-family:"Young Serif",serif;font-size:clamp(40px,8vw,72px);color:var(--ink);margin:0}
+</style>
+<section id="intro">
+  <div>
+    <p class="hand to" style="margin:0">a little something for</p>
+    <h1 class="ivan" id="nameTitle">Ivan</h1>
+    <button class="env" id="env" aria-label="Open the envelope" style="background:none;padding:0;border-radius:12px">
+      <svg viewBox="0 0 310 200" aria-hidden="true">
+        <defs>
+          <linearGradient id="pp" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff9f4"/><stop offset="1" stop-color="#f6dcd6"/></linearGradient>
+          <radialGradient id="wax" cx=".4" cy=".35" r=".7"><stop offset="0" stop-color="#e2405f"/><stop offset="1" stop-color="#8c0f2c"/></radialGradient>
+        </defs>
+        <rect x="0" y="0" width="310" height="200" rx="10" fill="url(#pp)"/>
+        <path d="M0 200 L155 102 L310 200Z" fill="#f2cfc8"/>
+        <path d="M0 0 L0 200 L140 105Z" fill="#f8e2dc"/><path d="M310 0 L310 200 L170 105Z" fill="#f8e2dc"/>
+        <path class="flap" d="M0 0 L155 112 L310 0Z" fill="#fde9e3" stroke="#eecbc3"/>
+        <g class="seal">
+          <circle cx="155" cy="110" r="27" fill="url(#wax)"/>
+          <circle cx="155" cy="110" r="21" fill="none" stroke="#ff8ea4" stroke-opacity=".45" stroke-width="2"/>
+          <path d="M155 122c-9-6-15-11-15-17a7 7 0 0 1 15-3 7 7 0 0 1 15 3c0 6-6 11-15 17z" fill="#ffd1da"/>
+        </g>
+      </svg>
+    </button>
+    <p class="tap">tap the seal to open ♡</p>
+  </div>
+</section>
+
+<div id="rest" class="hide">
+
+<!-- LETTER -->
+<style>
+.letter{background:var(--paper);color:#4a1424;border-radius:18px;padding:clamp(24px,5vw,56px);box-shadow:0 30px 60px rgba(0,0,0,.35);position:relative;max-width:720px;margin:0 auto;background-image:repeating-linear-gradient(transparent 0 37px,#f3d9d4 37px 38px)}
+.letter h2{text-align:left;color:#8c0f2c;margin-bottom:16px}
+.letter p{font-family:Caveat,cursive;font-size:clamp(23px,3.2vw,27px);line-height:38px;margin:0 0 38px}
+.letter .sig{text-align:right;font-size:30px;color:#8c0f2c;margin:0}
+.caret{display:inline-block;width:2px;height:1em;background:#8c0f2c;vertical-align:-3px;animation:pulse 1s infinite}
+.note{font-size:13px;color:var(--muted);text-align:center;margin-top:14px}
+</style>
+<section class="band" id="letterSec">
+  <div class="letter">
+    <h2>Happy 1st monthsary, <span class="nm">Ivan</span> ♡</h2>
+    <div id="letterBody" aria-live="polite"></div>
+    <p class="sig hand" id="sig"></p>
+  </div>
+</section>
+
+<!-- COUNTER -->
+<style>
+.count{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;max-width:720px;margin:0 auto}
+.cell{background:rgba(255,214,222,.09);border:1px solid rgba(255,214,222,.2);border-radius:18px;padding:18px 8px;text-align:center}
+.cell b{display:block;font-family:"Young Serif",serif;font-weight:400;font-size:clamp(32px,7vw,54px);line-height:1;color:var(--gold);font-variant-numeric:tabular-nums}
+.cell span{font-size:14px;color:var(--muted)}
+.since{text-align:center;color:var(--muted);margin-top:16px;font-size:15px}
+@media(max-width:600px){.count{grid-template-columns:repeat(2,minmax(0,1fr))}}
+</style>
+<section class="band">
+  <h2>Every second with you counts</h2>
+  <p class="sub">And I'm counting them, literally.</p>
+  <div class="count">
+    <div class="cell"><b id="cD">0</b><span>days</span></div>
+    <div class="cell"><b id="cH">0</b><span>hours</span></div>
+    <div class="cell"><b id="cM">0</b><span>minutes</span></div>
+    <div class="cell"><b id="cS">0</b><span>seconds</span></div>
+  </div>
+  <p class="since" id="since"></p>
+</section>
+
+<!-- REASONS -->
+<style>
+.reasons{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(220px,100%),1fr));gap:18px;align-items:start}
+.rc{position:relative;min-height:150px;border-radius:20px;padding:18px;text-align:left;color:var(--ink);background:linear-gradient(160deg,#a3214a,#6e1231);box-shadow:0 10px 24px rgba(0,0,0,.25);transition:transform .25s,background .3s}
+.rc:hover{transform:translateY(-3px)}
+.rc .q{font-family:"Young Serif",serif;font-size:42px;color:var(--gold);line-height:1}
+.rc .t{font-size:15px;color:var(--blush);display:block;margin-top:8px}
+.rc.on{background:var(--blush);color:#5b0f27}
+.rc.on{background:var(--paper);padding:12px 12px 18px;transform:rotate(-1deg)}
+.rc.on:nth-child(even){transform:rotate(1deg)}
+.rc.on .q{display:none}
+.rc img{display:block;width:100%;aspect-ratio:4/5;object-fit:cover;border-radius:6px;margin-bottom:10px;background:#f1d6d6}
+.rc.on .t{font-family:Caveat,cursive;font-size:25px;line-height:1.15;color:#5b0f27;margin:0 4px}
+.rc .v{display:block;margin:10px 4px 0;font-size:14px;font-style:italic;color:#7a2a40;line-height:1.45}
+.rc .v b{display:block;font-style:normal;font-weight:800;color:#8c0f2c;margin-top:4px;font-size:13px}
+.vnote{text-align:center;font-size:13px;color:var(--muted);margin-top:8px}
+.prog{text-align:center;margin-top:18px;color:var(--muted);font-size:15px}
+</style>
+<section class="band">
+  <h2>Reasons I like you <span class="hand" style="color:var(--gold)">(a lot)</span></h2>
+  <p class="sub">Tap each card to open it.</p>
+  <div class="reasons" id="reasons"></div>
+  <p class="prog" id="prog"></p></section>
+
+<!-- OPEN WHEN -->
+<style>
+.ow{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(260px,100%),1fr));gap:14px}
+.ow details{background:rgba(255,214,222,.08);border:1px solid rgba(255,214,222,.2);border-radius:16px;padding:4px 18px}
+.ow summary{cursor:pointer;min-height:52px;display:flex;align-items:center;gap:10px;font-weight:800;list-style:none}
+.ow summary::-webkit-details-marker{display:none}
+.ow summary::before{content:"✉";color:var(--gold);font-size:20px}
+.ow details[open] summary::before{content:"♡"}
+.ow p{font-family:Caveat,cursive;font-size:24px;line-height:1.3;color:var(--blush);margin:0 0 16px}
+</style>
+<section class="band">
+  <h2>Open when…</h2>
+  <p class="sub">Little notes for the days I'm not right beside you.</p>
+  <div class="ow" id="ow"></div>
+</section>
+
+<!-- QUESTION -->
+<style>
+#ask{text-align:center;padding-bottom:120px}
+.btns{position:relative;display:flex;justify-content:center;align-items:center;gap:16px;flex-wrap:wrap;margin:28px auto 0;min-height:220px;max-width:640px}
+.yes{background:var(--gold);color:#4a0d20;font-weight:800;padding:0 34px;font-size:19px;box-shadow:0 10px 24px rgba(242,196,109,.3);transition:transform .2s}
+.yes:hover{transform:scale(1.06)}
+.no{background:rgba(255,255,255,.12);color:var(--ink);padding:0 28px;transition:left .25s,top .25s}
+.final{margin-top:30px}
+.final .us{width:min(320px,80vw);aspect-ratio:3/4;object-fit:cover;border-radius:8px;border:10px solid var(--paper);border-bottom-width:36px;box-shadow:0 20px 40px rgba(0,0,0,.4);transform:rotate(-2deg);margin-bottom:24px}
+.final .big{font-family:"Young Serif",serif;font-size:clamp(36px,7vw,64px);color:var(--gold);line-height:1.05}
+.final p{color:var(--blush);font-size:19px}
+.replay{background:transparent;color:var(--muted);border:1px solid rgba(255,214,222,.3);padding:0 20px;margin-top:20px;font-size:15px}
+</style>
+<section class="band" id="ask">
+  <h2>So… one more month with me?<br><span class="hand" style="color:var(--gold)">and the next, and the next?</span></h2>
+  <div class="btns" id="btns">
+    <button class="yes" id="yes">Yes, always ♡</button>
+    <button class="no" id="no">No</button>
+  </div>
+  <div class="final hide" id="final">
+    <img class="us" src="photos/us.jpg" alt="Us">
+    <div class="big">I knew it. ♡</div>
+    <p>Happy first monthsary, <span class="nm">Ivan</span>. Here's to every month after this one.</p>
+    <p class="hand" style="font-size:28px;color:var(--ink)" id="sig2"></p>
+    <button class="replay" id="replay">Read the letter again</button>
+  </div>
+</section>
+</div>
+<style>
+.music{position:fixed;right:16px;bottom:16px;z-index:5;width:56px;height:56px;border-radius:50%;background:var(--gold);color:#4a0d20;font-weight:800;font-size:14px;box-shadow:0 10px 30px rgba(0,0,0,.4)}
+</style>
+<audio id="bgm" src="song.mp3" loop preload="auto"></audio>
+<button class="music hide" id="pp" aria-label="Pause song">♪ ❚❚</button>
+</main>
+
+<script>
+{
+/* ====== EDIT THESE ====== */
+const CFG = {
+  him: "Ivan",
+  me: "Ella",
+  start: "2026-11-11", // the day you became official (YYYY-MM-DD)
+  letter: [
+    "Hi babe! It's been a month since I said yes to you. I just want you to know that you're a blessing from God. We met outside on our street when we didn't even know each other, and that organic encounter led us to where we are now HAHAHAHA.",
+    "I knew from the start that you would be someone so special to me. My feelings for you grew until I told myself, \"No, I should stop,\" and then there you were again, messaging me. After that, we became closer to each other, and you asked me to go on a church date for our first date.",
+    "You're one of the purest and most genuine men I've ever met. I hope you're happy and contented with me, and with the love and effort I give you. I really appreciate your effort, care, love, and respect since day one.",
+    "Thank you so much for being my biggest plot twist this year, babe. Let's make more memories together. I love you so much, babe."
+  ],
+  // photo: put the file name here once added, e.g. "photos/1.jpg"
+  reasons: [
+    {text: "You keep God at the center of us.", verse: "A threefold cord is not quickly broken.", ref: "Ecclesiastes 4:12", photo: "photos/1.jpg"},
+    {text: "You were my friend first, from a random encounter outside our street to what we are now.", verse: "A friend loves at all times.", ref: "Proverbs 17:17", photo: "photos/2.jpg"},
+    {text: "Your heart is pure, and your intentions with me have always been genuine.", verse: "Blessed are the pure in heart, for they shall see God.", ref: "Matthew 5:8", photo: "photos/3.jpg"},
+    {text: "You don't just say you love me. You show it through your effort and care.", verse: "Let's not love in word only, or with the tongue only, but in deed and truth.", ref: "1 John 3:18", photo: "photos/4.jpg"},
+    {text: "You have respected me since day one.", verse: "In love of the brothers be tenderly affectionate to one another; in honor preferring one another.", ref: "Romans 12:10", photo: "photos/5.jpg"},
+    {text: "You're patient with me and never give up on us.", verse: "Love bears all things, believes all things, hopes all things, endures all things.", ref: "1 Corinthians 13:7", photo: "photos/6.jpg"},
+    {text: "You took me to church for our first date.", verse: "Your people will be my people, and your God my God.", ref: "Ruth 1:16", photo: "photos/7.jpg"},
+    {text: "You're my blessing from God and my biggest plot twist this year.", verse: "Every good gift and every perfect gift is from above.", ref: "James 1:17", photo: "photos/8.jpg"}
+  ],
+  openWhen: [
+    ["you miss me", "Close your eyes and imagine me hugging you super tight. Now text me, I probably miss you too."],
+    ["you had a bad day", "You did your best, and that's enough. Tomorrow is a new one, and I'm still here."],
+    ["you can't sleep", "Think about our next date. Then sleep, you need energy to see me."],
+    ["you need a reminder", "You are loved. By me. A lot. No take-backs."]
+  ]
+};
+/* ======================== */
+
+const $ = id => document.getElementById(id);
+const esc = s => String(s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+document.querySelectorAll(".nm").forEach(e => e.textContent = CFG.him);
+$("nameTitle").textContent = CFG.him;
+document.title = "Happy 1st monthsary, " + CFG.him;
+
+/* floating hearts */
+const sky = $("sky");
+function heart(burst){
+  if (reduce) return;
+  const h = document.createElement("span");
+  h.className = "fh"; h.textContent = "♥";
+  const size = 12 + Math.random() * (burst ? 30 : 20);
+  h.style.left = Math.random() * 100 + "vw";
+  h.style.fontSize = size + "px";
+  h.style.animationDuration = (burst ? 3 : 7) + Math.random() * 5 + "s";
+  if (Math.random() < .3) h.style.color = "var(--gold)";
+  sky.appendChild(h);
+  h.addEventListener("animationend", () => h.remove());
+}
+const drift = setInterval(() => heart(false), 900);
+const burst = n => { for (let i = 0; i < n; i++) setTimeout(() => heart(true), i * 40); };
+
+/* envelope */
+let opened = false;
+$("env").addEventListener("click", () => {
+  if (opened) return; opened = true;
+  $("env").classList.add("open");
+  playSong();
+  burst(40);
+  setTimeout(() => {
+    $("rest").classList.remove("hide");
+    $("letterSec").scrollIntoView({behavior: reduce ? "auto" : "smooth"});
+    typeLetter();
+  }, reduce ? 0 : 900);
+});
+
+/* song: plays song.mp3 that sits next to this file */
+const bgm = $("bgm"), pp = $("pp");
+function syncPP(){ const on = !bgm.paused; pp.textContent = on ? "♪ ❚❚" : "♪ ▶"; pp.setAttribute("aria-label", on ? "Pause song" : "Play song"); }
+function playSong(){
+  bgm.volume = .7;
+  const r = bgm.play();
+  if (r) r.then(() => { pp.classList.remove("hide"); syncPP(); }).catch(err => console.warn("Song could not play:", err));
+}
+bgm.addEventListener("play", syncPP); bgm.addEventListener("pause", syncPP);
+pp.addEventListener("click", () => { bgm.paused ? playSong() : bgm.pause(); });
+
+/* typed letter */
+let typing = 0;
+function typeLetter(){
+  const body = $("letterBody"), myRun = ++typing;
+  body.innerHTML = ""; $("sig").textContent = "";
+  const paras = CFG.letter.map(() => { const p = document.createElement("p"); body.appendChild(p); return p; });
+  if (reduce){ CFG.letter.forEach((t, i) => paras[i].textContent = t); $("sig").textContent = "— your " + CFG.me; return; }
+  let pi = 0, ci = 0;
+  const caret = document.createElement("span"); caret.className = "caret";
+  (function step(){
+    if (myRun !== typing) return;
+    if (pi >= paras.length){ caret.remove(); $("sig").textContent = "— your " + CFG.me; return; }
+    const t = CFG.letter[pi];
+    paras[pi].textContent = t.slice(0, ++ci); paras[pi].appendChild(caret);
+    if (ci >= t.length){ pi++; ci = 0; setTimeout(step, 420); }
+    else setTimeout(step, /[.,!?—]/.test(t[ci - 1]) ? 160 : 28);
+  })();
+}
+
+/* counter */
+const [y, m, d] = CFG.start.split("-").map(Number);
+const startDate = new Date(y, m - 1, d);
+$("since").textContent = "Together since " + startDate.toLocaleDateString(undefined, {month: "long", day: "numeric", year: "numeric"});
+function tick(){
+  let s = Math.max(0, Math.floor((Date.now() - startDate) / 1000));
+  $("cD").textContent = Math.floor(s / 86400); s %= 86400;
+  $("cH").textContent = Math.floor(s / 3600); s %= 3600;
+  $("cM").textContent = Math.floor(s / 60);
+  $("cS").textContent = s % 60;
+}
+tick(); setInterval(tick, 1000);
+
+/* reasons */
+const seen = new Set();
+$("reasons").innerHTML = CFG.reasons.map((r, i) =>
+  `<button class="rc" data-i="${i}" aria-label="Reason ${i + 1}"><span class="q">${i + 1}</span><span class="t">tap to open</span></button>`).join("");
+function prog(){
+  $("prog").textContent = seen.size === CFG.reasons.length
+    ? "That's all of them… for now. The list keeps growing ♡"
+    : `${seen.size} of ${CFG.reasons.length} opened`;
+}
+$("reasons").addEventListener("click", e => {
+  const b = e.target.closest(".rc"); if (!b) return;
+  const i = +b.dataset.i;
+  if (seen.has(i)) return;
+  const r = CFG.reasons[i];
+  b.classList.add("on");
+  b.innerHTML = (r.photo ? `<img src="${esc(r.photo)}" alt="" onerror="this.remove()">` : "")
+    + `<span class="t">${esc(r.text)}</span><span class="v">“${esc(r.verse)}”<b>${esc(r.ref)}</b></span>`;
+  seen.add(i); burst(6);
+  prog();
+});
+prog();
+
+/* open when */
+$("ow").innerHTML = CFG.openWhen.map(([w, t]) =>
+  `<details><summary>Open when ${esc(w)}</summary><p>${esc(t)}</p></details>`).join("");
+
+/* the question */
+const no = $("no"), btns = $("btns");
+const noText = ["No", "Are you sure?", "Think again", "Wrong button", "Nope, try the other one", "Not an option ♡"];
+let dodges = 0;
+function dodge(e){
+  if (e) e.preventDefault();
+  dodges++;
+  no.textContent = noText[Math.min(dodges, noText.length - 1)];
+  no.style.position = "absolute";
+  const box = btns.getBoundingClientRect(), y = $("yes").getBoundingClientRect();
+  const W = box.width - no.offsetWidth, H = box.height - no.offsetHeight;
+  let x = 0, t = 0;
+  for (let k = 0; k < 40; k++){
+    x = Math.random() * W; t = Math.random() * H;
+    const L = box.left + x, T = box.top + t;
+    const clear = L + no.offsetWidth < y.left - 24 || L > y.right + 24 || T + no.offsetHeight < y.top - 16 || T > y.bottom + 16;
+    if (clear) break;
+  }
+  no.style.left = x + "px"; no.style.top = t + "px";
+  $("yes").style.transform = `scale(${Math.min(1 + dodges * .06, 1.3)})`;
+}
+no.addEventListener("mouseenter", () => dodge());
+no.addEventListener("click", dodge);
+no.addEventListener("touchstart", dodge, {passive: false});
+$("yes").addEventListener("click", () => {
+  btns.classList.add("hide");
+  $("final").classList.remove("hide");
+  $("sig2").textContent = "— " + CFG.me;
+  burst(80);
+});
+$("replay").addEventListener("click", () => {
+  $("letterSec").scrollIntoView({behavior: reduce ? "auto" : "smooth"});
+  typeLetter();
+});
+}
+</script>
+</body>
+</html>
